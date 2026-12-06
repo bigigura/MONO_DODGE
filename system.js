@@ -7,7 +7,7 @@ const startScreen = document.getElementById("startScreen");
 const resultScreen = document.getElementById("resultScreen");
 const finalScoreElement = document.getElementById("finalScore");
 
-const barrageSoundLeadTime = 0.5;
+const barrageSoundLeadTime = 0.8;
 const barrageSound = new Audio("alert.wav");
 
 const laneCount = 3;
@@ -39,9 +39,9 @@ const obstaclePatterns = [
             { time: 0.0, lane: 1, type: "normal" },
             { time: 0.4, lane: 2, type: "normal" },
             { time: 0.8, lane: 0, type: "normal" },
-            { time: 1.2, lane: 0, type: "barrage" },
-            { time: 1.6, lane: 1, type: "barrage" },
-            { time: 2.0, lane: 2, type: "barrage" },
+            { time: 1.6, lane: 0, type: "barrage" },
+            { time: 2.0, lane: 1, type: "barrage" },
+            { time: 2.4, lane: 2, type: "barrage" }
         ]
     },
     {
@@ -49,21 +49,21 @@ const obstaclePatterns = [
             { time: 0.0, lane: 1, type: "normal" },
             { time: 0.4, lane: 2, type: "normal" },
             { time: 0.8, lane: 0, type: "normal" },
-            { time: 1.2, lane: 0, type: "barrage" },
-            { time: 1.6, lane: 1, type: "barrage" },
+            { time: 1.6, lane: 0, type: "barrage" },
             { time: 2.0, lane: 1, type: "barrage" },
+            { time: 2.4, lane: 1, type: "barrage" }
         ]
     },
     {
         events: [
             { time: 0.0, lane: 0, type: "normal" },
             { time: 0.0, lane: 2, type: "normal" },
-            { time: 0.6, lane: 0, type: "barrage" },
-            { time: 0.6, lane: 1, type: "barrage" },
-            { time: 1.4, lane: 1, type: "barrage" },
-            { time: 1.4, lane: 2, type: "barrage" },
-            { time: 1.8, lane: 1, type: "barrage" },
-            { time: 1.8, lane: 0, type: "barrage" },
+            { time: 1.0, lane: 0, type: "barrage" },
+            { time: 1.0, lane: 1, type: "barrage" },
+            { time: 2.2, lane: 1, type: "barrage" },
+            { time: 2.2, lane: 2, type: "barrage" },
+            { time: 2.6, lane: 1, type: "barrage" },
+            { time: 2.6, lane: 0, type: "barrage" }
         ]
     },
     {
@@ -73,7 +73,7 @@ const obstaclePatterns = [
             { time: 0.6, lane: 1, type: "normal" },
             { time: 0.6, lane: 2, type: "normal" },
             { time: 1.2, lane: 1, type: "normal" },
-            { time: 1.2, lane: 0, type: "normal" },
+            { time: 1.2, lane: 0, type: "normal" }
         ]
     },
     {
@@ -83,7 +83,45 @@ const obstaclePatterns = [
             { time: 0.4, lane: 1, type: "normal" },
             { time: 0.8, lane: 0, type: "normal" },
             { time: 0.8, lane: 2, type: "normal" },
-            { time: 1.2, lane: 1, type: "normal" },
+            { time: 1.2, lane: 1, type: "normal" }
+        ]
+    },
+    {
+        events: [
+            { time: 0.0, lane: 0, type: "normal" },
+            { time: 0.0, lane: 2, type: "normal" },
+            { time: 0.8, lane: 0, type: "normal" },
+            { time: 0.8, lane: 2, type: "normal" },
+            { time: 1.8, lane: 1, type: "barrage" },
+            { time: 1.9, lane: 1, type: "barrage" },
+            { time: 2.6, lane: 1, type: "barrage" },
+            { time: 2.6, lane: 2, type: "barrage" },
+            { time: 3.0, lane: 0, type: "barrage" },
+            { time: 3.0, lane: 1, type: "barrage" }
+        ]
+    },
+    {
+        events: [
+            { time: 0.8, lane: 1, type: "barrage" },
+            { time: 0.8, lane: 2, type: "barrage" },
+            { time: 0.9, lane: 1, type: "barrage" },
+            { time: 0.9, lane: 2, type: "barrage" },
+            { time: 1.2, lane: 0, type: "barrage" },
+            { time: 1.2, lane: 1, type: "barrage" },
+            { time: 1.3, lane: 0, type: "barrage" },
+            { time: 1.3, lane: 1, type: "barrage" },
+            { time: 1.6, lane: 0, type: "barrage" },
+            { time: 1.6, lane: 2, type: "barrage" }
+        ]
+    },
+    {
+        events: [
+            { time: 0.8, lane: 0, type: "barrage" },
+            { time: 0.8, lane: 2, type: "barrage" },
+            { time: 1.2, lane: 1, type: "barrage" },
+            { time: 1.6, lane: 0, type: "barrage" },
+            { time: 1.6, lane: 2, type: "barrage" },
+            { time: 2.0, lane: 1, type: "barrage" }
         ]
     },
 ];
@@ -162,11 +200,13 @@ function updatePatternSpawner(delta) {
 
 function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
+
+    width = 1600;
+    height = 900;
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     laneHeight = Math.min(height * 0.22, 150);
