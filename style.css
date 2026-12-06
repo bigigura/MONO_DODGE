@@ -16,16 +16,21 @@ body {
 
 #game {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
   display: block;
-  aspect-ratio: 16 / 9;
   width: min(100vw, 177.7778vh);
   height: min(56.25vw, 100vh);
 }
 
 #interface {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, 177.7778vh);
+  height: min(56.25vw, 100vh);
   pointer-events: none;
 }
 
