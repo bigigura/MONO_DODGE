@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MONO DODGE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<div id="interface">
+  <header>
+    <div class="logo">MONO DODGE</div>
+    <div class="stats">
+      <div>SCORE <span id="score">0</span></div>
+      <div>AVOIDED <span id="combo">0</span></div>
+    </div>
+  </header>
+
+  <div id="startScreen">
+    <div class="title">MONO DODGE</div>
+    <div class="subtitle">GEOMETRIC AVOIDANCE GAME</div>
+    <button id="startButton">START</button>
+    <div class="instructions">↑　↓</div>
+    <div class="hint">W / S でも操作できます</div>
+  </div>
+
+  <div id="resultScreen" class="hidden">
+    <div class="title">GAME OVER</div>
+    <div class="subtitle">SCORE</div>
+    <div id="finalScore">0</div>
+    <button id="retryButton">RETRY</button>
+  </div>
+
+  <footer>
+    <span>↑ MOVE UP</span>
+    <span>↓ MOVE DOWN</span>
+  </footer>
+</div>
+
+<script src="system.js"></script>
+</body>
+</html>
